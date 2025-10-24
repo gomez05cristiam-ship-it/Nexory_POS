@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <title>Nexory POS - Personal</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="pos-header">
+    <div class="company-info">
+      <h1 id="nombreEmpresa">Nexory POS</h1>
+      <h2>Gestión de Personal</h2>
+    </div>
+  </header>
+
+  <main class="pos-main" style="max-width: 1400px; margin: 0 auto; padding: 20px;">
+    <!-- Estadísticas -->
+    <div class="stats-container">
+      <div class="stat-card">
+        <h4>Total Empleados</h4>
+        <div class="stat-number" id="totalEmpleados">0</div>
+      </div>
+      <div class="stat-card">
+        <h4>Cajeros</h4>
+        <div class="stat-number" id="totalCajeros">0</div>
+      </div>
+      <div class="stat-card">
+        <h4>Meseros</h4>
+        <div class="stat-number" id="totalMeseros">0</div>
+      </div>
+      <div class="stat-card">
+        <h4>Inventario</h4>
+        <div class="stat-number" id="totalInventario">0</div>
+      </div>
+    </div>
+    
+    <div class="personal-header">
+      <h2>Empleados Registrados</h2>
+      <button id="nuevoEmpleadoBtn" class="btn-success" onclick="location.href='registro-personal.html'">+ Nuevo Empleado</button>
+    </div>
+    
+    <div class="search-bar">
+      <input type="text" id="busquedaEmpleado" placeholder="Buscar por nombre, correo o rol...">
+      <button id="buscarEmpleadoBtn" class="btn-primary">Buscar</button>
+      <button onclick="location.href='admin.html'" class="btn-back">Volver</button>
+    </div>
+    
+    <div id="empleadosGrid" class="empleados-grid">
+      <p>Cargando empleados...</p>
+    </div>
+  </main>
+
+  <script type="module" src="./views/personalController.js"></script>
+</body>
+</html>

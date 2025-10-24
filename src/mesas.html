@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <title>Nexory POS - Sistema de Mesas</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .pos-container {
+      display: grid;
+      grid-template-columns: 300px 1fr 350px;
+      gap: 20px;
+      height: calc(100vh - 100px);
+      padding: 20px;
+    }
+
+    /* PANEL DE MESAS */
+    .mesas-panel {
+      background: white;
+      border-radius: 8px;
+      padding: 20px;
+      overflow-y: auto;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .mesas-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+      margin-top: 15px;
+    }
+
+    .mesa-card {
+      aspect-ratio: 1;
+      border: 2px solid #ddd;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s;
+      position: relative;
+    }
+
+    .mesa-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    .mesa-libre {
+      background: #e8f5e9;
+      border-color: #4CAF50;
+    }
+
+    .mesa-ocupada {
+      background: #fff3e0;
+      border-color: #FF9800;
+    }
+
+    .mesa-card.activa {
+      border-color: #2196F3;
+      border-width: 3px;
+      box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.2);
+    }
+
+    .mesa-numero {
+      font-size: 24px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .mesa-estado {
+      font-size: 12px;
+      margin-top: 5px;
+      font-weight: 500;
+    }
+
+    .mesa-mesero {
+      font-size: 10px;
+      color: #666;
+      position: absolute;
+      bottom: 8px;
+      left: 0;
+      right: 0;
+      text-align: center;
+    }
+
+    /* PANEL DE PRODUCTOS */
+    .productos-panel {
+      background: white;
+      border-radius: 8px;
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .categorias-tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+    }
+
+    .categoria-tab {
+      padding: 10px 20px;
+      border: 2px solid #ddd;
+      border-radius: 20px;
+      background: white;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.3s;
+      font-weight: 500;
+    }
+
+    .categoria-tab:hover {
+      background: #f5f5f5;
+    }
+
+    .categoria-tab.activa {
+      background: #2196F3;
+      color: white;
+      border-color: #2196F3;
+    }
+
+    .productos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 15px;
+      flex: 1;
+    }
+
+    .producto-card {
+      background: #f8f9fa;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 15px;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .producto-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      border-color: #2196F3;
+    }
+
+    .producto-card h4 {
+      margin: 0 0 10px 0;
+      font-size: 14px;
+      color: #333;
+    }
+
+    .producto-precio {
+      font-size: 18px;
+      font-weight: bold;
+      color: #4CAF50;
+    }
+
+    .producto-stock {
+      font-size: 11px;
+      color: #666;
+      margin-top: 5px;
+    }
+
+    /* PANEL DE PEDIDO */
+    .pedido-panel {
+      background: white;
+      border-radius: 8px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .pedido-header {
+      border-bottom: 2px solid #f0f0f0;
+      padding-bottom: 15px;
+      margin-bottom: 15px;
+    }
+
+    .pedido-header h3 {
+      margin: 0 0 5px 0;
+      color: #2196F3;
+    }
+
+    .pedido-info {
+      font-size: 12px;
+      color: #666;
+    }
+
+    .pedido-items {
+      flex: 1;
+      overflow-y: auto;
+      margin-bottom: 15px;
+    }
+
+    .pedido-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .pedido-item-info {
+      flex: 1;
+    }
+
+    .pedido-item-nombre {
+      font-weight: 500;
+      margin-bottom: 5px;
+    }
+
+    .pedido-item-precio {
+      font-size: 12px;
+      color: #666;
+    }
+
+    .pedido-item-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cantidad-control {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .cantidad-control button {
+      width: 28px;
+      height: 28px;
+      border: 1px solid #ddd;
+      background: white;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .cantidad-control span {
+      width: 30px;
+      text-align: center;
+      font-weight: 500;
+    }
+
+    .btn-eliminar-item {
+      background: #f44336;
+      color: white;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    .pedido-total {
+      border-top: 2px solid #f0f0f0;
+      padding-top: 15px;
+      margin-top: 15px;
+    }
+
+    .total-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 20px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .pedido-acciones {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    .btn-cerrar-mesa {
+      background: #4CAF50;
+      color: white;
+      padding: 12px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .btn-cancelar-pedido {
+      background: #f44336;
+      color: white;
+      padding: 12px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .sin-mesa-seleccionada {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      color: #999;
+      text-align: center;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 1200px) {
+      .pos-container {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto 1fr;
+      }
+      
+      .mesas-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .mesas-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      
+      .productos-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="pos-header">
+    <div class="company-info">
+      <h1 id="nombreEmpresa">Nexory POS</h1>
+      <h2>Sistema de Mesas</h2>
+      <p>Mesero: <span id="nombreMesero">Cargando...</span></p>
+    </div>
+    <button onclick="location.href='admin.html'" class="btn-back">Volver</button>
+  </header>
+
+  <div class="pos-container">
+    <!-- PANEL DE MESAS -->
+    <div class="mesas-panel">
+      <h3>Mesas</h3>
+      <div class="mesas-grid" id="mesasGrid">
+        <!-- Mesas se cargan dinámicamente -->
+      </div>
+    </div>
+
+    <!-- PANEL DE PRODUCTOS -->
+    <div class="productos-panel">
+      <div>
+        <h3>Productos por Categoría</h3>
+        <div class="categorias-tabs" id="categoriasContainer">
+          <!-- Categorías se cargan dinámicamente -->
+        </div>
+      </div>
+      
+      <div class="productos-grid" id="productosGrid">
+        <!-- Productos se cargan dinámicamente -->
+      </div>
+    </div>
+
+    <!-- PANEL DE PEDIDO -->
+    <div class="pedido-panel" id="pedidoPanel">
+      <div id="sinMesaSeleccionada" class="sin-mesa-seleccionada">
+        <div>
+          <h3>📋</h3>
+          <p>Selecciona una mesa<br>para comenzar</p>
+        </div>
+      </div>
+
+      <div id="pedidoActivo" style="display: none; height: 100%; display: flex; flex-direction: column;">
+        <div class="pedido-header">
+          <h3 id="pedidoMesaTitulo">Mesa #</h3>
+          <div class="pedido-info">
+            <p>Mesero: <span id="pedidoMesero"></span></p>
+            <p>Hora: <span id="pedidoHora"></span></p>
+          </div>
+        </div>
+
+        <div class="pedido-items" id="pedidoItems">
+          <!-- Items del pedido -->
+        </div>
+
+        <div class="pedido-total">
+          <div class="total-label">
+            <span>Total:</span>
+            <span id="pedidoTotal">$0</span>
+          </div>
+        </div>
+
+        <div class="pedido-acciones">
+          <button class="btn-cerrar-mesa" id="btnCerrarMesa">Cerrar Mesa y Cobrar</button>
+          <button class="btn-cancelar-pedido" id="btnCancelarPedido">Cancelar Pedido</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./views/mesasController.js"></script>
+</body>
+</html>

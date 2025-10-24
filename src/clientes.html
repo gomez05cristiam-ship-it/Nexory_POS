@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <title>Nexory POS - Gestión de Clientes</title>
+  <link rel="stylesheet" href="css/styles.css">
+
+</head>
+<body>
+  <header class="pos-header">
+    <div class="company-info">
+      <h1 id="nombreEmpresa">Nexory POS</h1>
+      <h2>Gestión de Clientes</h2>
+    </div>
+  </header>
+
+  <main class="pos-main" style="max-width: 1400px; margin: 0 auto; padding: 20px;">
+    <div class="clientes-header">
+      <h2>Clientes Registrados</h2>
+      <button id="nuevoClienteBtn" class="btn-success">+ Nuevo Cliente</button>
+    </div>
+    
+    <div class="search-bar">
+      <input type="text" id="busquedaCliente" placeholder="Buscar por nombre, documento, teléfono o email...">
+      <button id="buscarClienteBtn" class="btn-primary">Buscar</button>
+      <button onclick="location.href='admin.html'" class="btn-back">Volver</button>
+    </div>
+    
+    <div id="clientesGrid" class="clientes-grid">
+      <p>Cargando clientes...</p>
+    </div>
+  </main>
+
+  <!-- MODAL CLIENTE -->
+  <div id="modalCliente" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modalTitulo">Nuevo Cliente</h3>
+        <button class="close-modal" id="closeModalCliente">&times;</button>
+      </div>
+      
+      <form id="formCliente" class="formCliente">
+        <input type="hidden" id="clienteId">
+        
+        <div class="form-group">
+          <label for="modalTipoDocumento">Tipo de Documento *</label>
+          <select id="modalTipoDocumento" required>
+            <option value="CC">Cédula de Ciudadanía</option>
+            <option value="NIT">NIT</option>
+            <option value="CE">Cédula de Extranjería</option>
+            <option value="PAS">Pasaporte</option>
+          </select>
+        </div>
+        
+        <div class="form-group">
+          <label for="modalNumeroDocumento">Número de Documento *</label>
+          <input type="text" id="modalNumeroDocumento" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="modalNombre">Nombre Completo *</label>
+          <input type="text" id="modalNombre" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="modalTelefono">Teléfono</label>
+          <input type="tel" id="modalTelefono">
+        </div>
+        
+        <div class="form-group">
+          <label for="modalEmail">Email</label>
+          <input type="email" id="modalEmail">
+        </div>
+        
+        <div class="form-group">
+          <label for="modalDireccion">Dirección</label>
+          <input type="text" id="modalDireccion">
+        </div>
+        
+        <div class="form-actions">
+          <button type="button" class="btn-danger" id="cancelarClienteBtn">Cancelar</button>
+          <button type="submit" class="btn-success" id="guardarClienteBtn">Guardar Cliente</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="./views/clientes.js"></script>
+</body>
+</html>

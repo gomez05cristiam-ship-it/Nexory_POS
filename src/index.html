@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <title>Nexory POS - Iniciar sesión o Registrarse</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1 class="titulo">Nexory POS</h1>
+
+        <div class="auth-container">
+            <div class="auth-form">
+                <h2>Iniciar Sesión</h2>
+                <form id="loginForm">
+                    <input type="email" autocomplete="email" id="email" name="email" placeholder="Correo electrónico" required>
+                    <input type="password" autocomplete="current-password" id="password" name="password" placeholder="Contraseña" required>
+                    <button type="submit" class="btn-primary btn">Iniciar Sesión</button>
+                </form>
+
+            </div>
+
+            <div class="auth-form">
+                <h2>Registrarse</h2>
+                <form id="formRegistroEmpresa">
+                  <input type="email" autocomplete="email" id="emailRegister" name="emailRegister" placeholder="Correo electrónico" required />
+                  <input type="password" autocomplete="current-password" id="passwordRegister" name="passwordRegister" placeholder="Contraseña" required />
+                  <input type="text" id="nombreEmpresaRegister" name="nombreEmpresaRegister" placeholder="Nombre de la empresa" required />
+                  <div id="mensajes"></div>
+                  <button type="submit" id="registerBtn" class="btn-primary btn">Registrar</button>
+                </form>
+                
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="/auth/loginController.js"></script>
+    <script type="module" src="/init.js"></script>
+
+</body>
+</html>
